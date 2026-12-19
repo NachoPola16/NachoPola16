@@ -15,6 +15,7 @@ If you change which area holds text, adjust BOX below. Frame timing is 83 ms, lo
 import subprocess
 import sys
 import tempfile
+import time
 from pathlib import Path
 
 from PIL import Image
@@ -40,7 +41,7 @@ def find_browser():
 
 
 def render_svg(out_png):
-    with tempfile.TemporaryDirectory() as tmp:
+    with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as tmp:
         html = Path(tmp) / "r.html"
         html.write_text(
             '<html><body style="margin:0"><img src="%s" width="1200" height="420" style="display:block"></body></html>'
@@ -48,14 +49,18 @@ def render_svg(out_png):
             encoding="utf-8",
         )
         subprocess.run(
-            [find_browser(), "--headless", "--disable-gpu", "--hide-scrollbars", "--window-size=1200,420",
+            [find_browser(), "--headless=new", "--disable-gpu", "--hide-scrollbars", "--window-size=1200,420", "--user-data-dir=" + str(Path(tmp) / "profile"),
              "--allow-file-access-from-files", "--screenshot=" + str(out_png), html.as_uri()],
             check=True, capture_output=True,
         )
+        for _ in range(50):  # the new headless mode may write the screenshot just after the process exits
+            if Path(out_png).exists():
+                break
+            time.sleep(0.2)
 
 
 def main():
-    with tempfile.TemporaryDirectory() as tmp:
+    with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as tmp:
         static = Path(tmp) / "static.png"
         render_svg(static)
         region = Image.open(static).convert("RGBA").crop(BOX)
