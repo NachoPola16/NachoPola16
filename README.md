@@ -19,16 +19,13 @@ All open source, and all started as tools I needed myself.
 - **[Aldune](https://github.com/NachoPola16/aldune)**: sticky notes on the edge of your screen for Windows and Android.
   Password-protected notes (AES-256-GCM), automatic backups and optional end-to-end encrypted sync.
   C# / .NET, Kotlin. GPL-3.0.
+- **[Faro](https://github.com/NachoPola16/Faro)**: read-only home-lab status aggregator that merges PingPoint NOC and ntfy into one green / amber / red state, with a live web panel and a status-bar widget. Python, FastAPI. MIT.
 - **[Linde](https://github.com/NachoPola16/linde)**: pin Windows 11 windows to the virtual desktops where you use them, and
   remember them across app restarts and monitor wake-ups. C# / .NET Framework. GPL-3.0.
 - **[MiPizarra](https://github.com/NachoPola16/mipizarra)**: a basketball coaching assistant that runs on a 100% local LLM:
   Ollama + RAG (ChromaDB) + a deterministic SVG diagram renderer. Python, FastAPI, Django, Docker. AGPL-3.0.
 - **[notary](https://github.com/notary-dev/notary)**: command-line tool that inspects the Spanish eID (DNIe), signs documents with CAdES-T/LT and PAdES signatures and RFC 3161 timestamps, and verifies them (v0.1.0). Python. MIT.
 - **[PingPoint NOC](https://github.com/pingpoint-noc/pingpoint-noc)**: self-hosted network operations centre: SNMP, syslog and IPFIX collection, alerting and a web dashboard. Python. MIT.
-
-### `$ ls wip/`
-
-- **[Faro](https://github.com/NachoPola16/Faro)**: read-only home-lab status aggregator that merges PingPoint NOC and ntfy into one green / amber / red state. Python. MIT.
 
 ### `$ git log --author=me upstream/`
 
@@ -63,12 +60,11 @@ un SOC con Wazuh, monitorización de red por SNMP y varios servicios autoalojado
 equipos de baloncesto de formación, y de ahí salen casi todas mis ideas de proyecto.
 
 - **[Aldune](https://github.com/NachoPola16/aldune)**: notas adhesivas en el borde de la pantalla para Windows y Android, con notas cifradas y sincronización opcional de extremo a extremo.
+- **[Faro](https://github.com/NachoPola16/Faro)**: agregador de solo lectura que junta PingPoint NOC y ntfy en un único estado verde / ámbar / rojo del home lab, con panel web en directo y widget para la barra de estado. Python, FastAPI. MIT.
 - **[Linde](https://github.com/NachoPola16/linde)**: fija las ventanas de Windows 11 a los escritorios virtuales donde las usas y las recuerda al reabrir las aplicaciones o al despertar los monitores. C# / .NET Framework. GPL-3.0.
 - **[MiPizarra](https://github.com/NachoPola16/mipizarra)**: asistente de entrenamiento de baloncesto con IA 100 % local (Ollama + RAG + diagramas SVG).
 - **[notary](https://github.com/notary-dev/notary)**: herramienta de línea de comandos que lee el DNIe, firma documentos con CAdES-T/LT y PAdES y sellos de tiempo RFC 3161, y los verifica (v0.1.0). Python. MIT.
 - **[PingPoint NOC](https://github.com/pingpoint-noc/pingpoint-noc)**: centro de operaciones de red autoalojado: recoge SNMP, syslog e IPFIX, alerta y tiene panel web. Python. MIT.
-
-**En desarrollo:** [Faro](https://github.com/NachoPola16/Faro), un agregador de solo lectura que junta PingPoint NOC y ntfy en un único estado verde / ámbar / rojo del home lab.
 
 **Contribuciones:** dos PRs aceptados en [Psysonic](https://github.com/Psysonic/psysonic) ([#1938](https://github.com/Psysonic/psysonic/pull/1938) y [#1940](https://github.com/Psysonic/psysonic/pull/1940)), sobre el tamaño, la posición y el lugar de apertura del mini-reproductor.
 
